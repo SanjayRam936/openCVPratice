@@ -1,0 +1,18 @@
+import cv2 as cv
+img = cv.imread('photos/tiger.jpg')
+cv.imshow('tiger',img)
+resize =  cv.resize(img,(300,200))
+cv.imshow('resize',resize)
+gray = cv.cvtColor(resize,cv.COLOR_BGR2GRAY)
+cv.imshow('gray',gray)
+blur = cv.GaussianBlur(resize,(5,5),cv.BORDER_DEFAULT)
+cv.imshow('blur',blur)
+canny = cv.Canny(resize,125,175)
+cv.imshow('canny',canny)
+dilated = cv.dilate(canny,(5,5),iterations=1)
+cv.imshow('dilated',dilated)
+eroded = cv.erode(dilated,(5,5),iterations=3)
+cv.imshow('eroded',eroded)
+croped = img[50:200,200:400]
+cv.imshow('croped',croped)
+cv.waitKey(0)
